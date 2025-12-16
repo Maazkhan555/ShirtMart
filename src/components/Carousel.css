@@ -1,0 +1,77 @@
+/* Set small height */
+.carousel-img {
+  height: 420px;
+  position: relative;
+}
+
+.carousel-img img {
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+}
+
+/* Dark overlay */
+.carousel-img::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    rgba(0, 0, 0, 0.6),
+    rgba(0, 0, 0, 0.6)
+  );
+}
+
+/* Center caption */
+.custom-caption {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  text-align: center;
+}
+
+.custom-caption h1 {
+  font-size: 3rem;
+  font-weight: 700;
+}
+
+.custom-caption p {
+  font-size: 1.2rem;
+  margin-bottom: 1.5rem;
+}
+
+/* Animations */
+.animate-text {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: slideUp 1s forwards;
+}
+
+.delay-1 {
+  animation-delay: 0.4s;
+}
+
+.delay-2 {
+  animation-delay: 0.8s;
+}
+
+@keyframes slideUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .carousel-img {
+    height: 300px;
+  }
+
+  .custom-caption h1 {
+    font-size: 2rem;
+  }
+
+  .custom-caption p {
+    font-size: 1rem;
+  }
+}
